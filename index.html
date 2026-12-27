@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connie Toloza</title>
+<meta name="description" content="Connie Toloza, computer science student at the University of South Florida. Projects, leadership and contact.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Colors: chart paper pink, cobalt ink, red only when the pulse is high. */
+:root{color-scheme:light dark;--paper:light-dark(#ffe1dd,#131a5c);--grid:light-dark(#f9c0ba,#26308a);--ink:light-dark(#17206e,#ffe1dd);--trace:light-dark(#2438f0,#ffa49c);--hot:light-dark(#d90f2f,#ff5964);--field:#2438f0;--onfield:#ffe9e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anybody,"Arial Black",sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,56px);font-stretch:120%}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+.wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:max(16px,4vw)}
+.chart{background-image:linear-gradient(var(--grid) 2px,transparent 2px),linear-gradient(90deg,var(--grid) 2px,transparent 2px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:clamp(12px,2.5vw,28px);height:56px}
+header a{text-decoration:none;font-weight:500;padding-block:10px}
+header a:hover{text-decoration:underline}
+#mini{flex:1;height:40px}
+#bpm{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:560px){header .wrap{font-size:15px}#mini{display:none}#bpm{margin-left:auto}}
+</style>
+<header><div class="wrap">
+  <a href="#projects">Projects</a><a href="#leading">Leading</a><a href="#contact">Contact</a>
+  <canvas id="mini" aria-hidden="true"></canvas>
+  <span id="bpm">66 bpm</span>
+</div></header>
+
+<style>
+#hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:end;padding-top:clamp(28px,5vw,56px)}
+h1{font-size:clamp(60px,11.5vw,164px);line-height:.86;font-weight:900;white-space:nowrap;font-variation-settings:"wdth" var(--w,115)}
+h1 span{display:block}
+#hero .top p+p{margin-top:12px}
+#live{display:block;width:100%;height:clamp(190px,27vw,320px);margin-top:20px}
+.squeeze{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding-block:24px clamp(40px,6vw,80px)}
+#hold{font:800 20px/1 Anybody,"Arial Black",sans-serif;color:var(--onfield);background:var(--field);border:0;padding:20px 28px;min-height:60px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#hold.on{background:#d90f2f;transform:scaleX(.95)}
+#say{font-weight:700;font-size:20px;min-width:14ch}
+.squeeze p{flex:1 1 320px}
+@media(max-width:720px){#hero .top{grid-template-columns:minmax(0,1fr)}h1{font-size:19vw}}
+</style>
+<main>
+<section id="hero">
+  <div class="wrap top">
+    <h1 id="name"><span>Connie</span><span>Toloza</span></h1>
+    <div>
+      <p>I'm a computer science student at the University of South Florida, originally from Chile. Right now I'm writing the code that helps a fidget toy notice when you're stressed.</p>
+      <p><strong>I'm looking for a Summer 2027 software engineering internship,</strong> and I'd love it to be in health tech.</p>
+    </div>
+  </div>
+  <canvas id="live" class="chart" role="img" aria-label="A heart rate trace that speeds up when you hold the button below"></canvas>
+  <div class="wrap squeeze">
+    <button id="hold" type="button">Hold to stress me out</button>
+    <span id="say">Calm</span>
+    <p>This is a simulation of the idea behind Pulsito, my current project: learn a resting heart rate, notice when it climbs, then help bring it back down.</p>
+  </div>
+</section>
+
+<style>
+#projects>.wrap{padding-bottom:12px}
+.line{display:block;width:100%;height:clamp(200px,28vw,380px);overflow:hidden}
+.line path{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.ghost{stroke:var(--trace);opacity:.28}
+.draw{stroke:var(--trace);stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--p,1))}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px 56px;padding-block:28px clamp(48px,7vw,96px)}
+.job h3{font-size:clamp(32px,4.6vw,54px);font-stretch:130%}
+.job .when{margin-top:10px;font-weight:500}
+.job p+p{margin-top:12px}
+@media(max-width:720px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects">
+  <div class="wrap"><h2>What I've been building</h2></div>
+  <div id="list"></div>
+</section>
+
+<style>
+#leading{background:var(--field);color:var(--onfield);padding-block:clamp(48px,7vw,96px)}
+#leading .intro{margin-top:20px;font-size:19px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin:clamp(32px,5vw,60px) 0 0}
+.facts dt{font:900 clamp(44px,6.4vw,84px)/1 Anybody,"Arial Black",sans-serif;font-stretch:85%;white-space:nowrap}
+.facts dd{margin:12px 0 0}
+#leading .also{margin-top:clamp(32px,5vw,56px)}
+@media(max-width:720px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="leading"><div class="wrap">
+  <h2>I also like running things</h2>
+  <p class="intro">I'm VP of Internal Affairs for SHPE at USF, a chapter with 300+ members, and President of SHPEtinas, our program for women in STEM. Mostly that means deadlines, budgets, and making sure a good idea turns into a real event.</p>
+  <dl class="facts">
+    <div><dt>10</dt><dd>directors I lead, across mentorship, SHPEtinas, logistics, external events and sports</dd></div>
+    <div><dt>+60%</dt><dd>growth in attendance at our internal events</dd></div>
+    <div><dt>10 to 40</dt><dd>SHPEtinas went from about 10 people at an event to 40 active members in two months</dd></div>
+  </dl>
+  <p class="also">I tutor English on Preply too: 1,100+ lessons so far. I'm fluent in English and Spanish.</p>
+  <!-- Next role goes here: copy the <p class="also"> above. -->
+</div></section>
+
+<style>
+#off{padding-block:clamp(48px,7vw,96px) clamp(32px,4vw,48px)}
+#off .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 56px}
+#off p+p{margin-top:12px}
+#dog{display:block;width:100%;padding:0;border:0;background-color:transparent;cursor:pointer;color:inherit}
+#dog text{font:800 26px Anybody,sans-serif;fill:var(--trace)}
+#dog .up{display:none}#dog.awake .up{display:inline}#dog.awake .down{display:none}
+footer{padding-bottom:48px}footer .wrap{padding-top:36px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}
+#links{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:20px;font-weight:700}
+#links a{padding-block:10px}
+#mason{margin-top:12px}
+@media(max-width:720px){#off .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="off"><div class="wrap">
+  <h2>Off the clock</h2>
+  <div>
+    <p>I love theatre and the performing arts. I also read, swim, and play a lot of chess and Catan.</p>
+    <p>I'm originally from Chile, spent five years in Arizona, and now I'm in Florida with Mason, my English bulldog.</p>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact">
+  <button id="dog" class="chart" type="button" aria-label="Mason the bulldog, asleep. Press to wake him.">
+    <svg class="line" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path style="stroke:var(--trace)" d="M0 290H384C352 292 338 270 350 250C344 236 348 222 362 216C362 190 382 172 412 170C440 164 470 172 488 188C560 170 660 164 726 194C782 218 800 262 790 290H1200M440 172C464 160 492 178 492 214C492 232 476 238 468 226C460 212 454 192 440 172M350 250C366 240 382 244 388 256C396 280 428 284 436 262M388 256C384 270 370 276 356 272M376 212C366 208 360 212 360 220M480 236C492 250 494 268 488 290M504 232C516 248 518 270 512 290M400 290C400 274 414 268 430 268H458C476 268 482 278 480 290M676 290C668 244 730 222 758 250M782 232C796 226 802 236 796 246"/>
+      <path style="stroke:var(--trace);fill:var(--trace)" d="M350 228C356 222 370 224 370 232C368 240 352 240 350 228Z"/>
+      <path class="down" style="stroke:var(--trace)" d="M396 222Q408 231 420 222"/>
+      <path class="up" style="stroke:var(--trace);stroke-width:9" d="M408 220v2"/>
+      <text class="down" x="330" y="165">z</text><text class="down" x="300" y="130" style="font-size:36px">z</text>
+      <text class="up" x="255" y="190" style="font-size:36px">woof</text>
+    </svg>
+  </button>
+  <div class="wrap">
+    <div><h2>Say hi</h2><p id="mason">Mason won't answer, but I will.</p></div>
+    <nav id="links" aria-label="Contact links"></nav>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- Edit your content here ---------- */
+// A link with an empty url stays hidden until you fill it in.
+const links=[
+  {label:'GitHub',url:'https://github.com/connietoloza'},
+  {label:'LinkedIn',url:''},
+  {label:'Email',url:''},      // mailto:you@example.com
+  {label:'Resume',url:''}
+];
+// "line" is the drawing: one SVG path on a 1200 x 320 sheet, with the ground at y=290.
+const projects=[
+  {name:'Pulsito',when:'In progress, SHPE USF Build Labs',
+   text:['A fidget toy that reads your heart rate and responds with light, vibration and guided breathing when you get stressed.',
+         'I\'m one of two software leads on a team of five. My half is the sensing: reading the heartbeat, learning your resting baseline, and deciding whether you\'re calm, elevated or high. It\'s C++ on an ESP32, and it can\'t ever pause, because a pause means a missed beat.'],
+   line:'M0 290H250L268 262L286 290H300L318 200L340 312L352 290H600C600 290 440 205 440 112C440 36 545 18 600 98C655 18 760 36 760 112C760 205 600 290 600 290H848L866 200L888 312L900 290H930L948 262L966 290H1200'},
+  {name:'MoWay',when:'September 2026, ShellHacks',
+   text:['An app that plans a USF student\'s day on campus around their class schedule: when to leave, where to park, and which route to take.',
+         'I led the front end. We built it over a hackathon and tested it with 20 students.'],
+   line:'M0 290H470A32 32 0 1 1 471 290H730A32 32 0 1 1 731 290H830V120Q830 70 780 70H410Q380 70 380 100V252H438M503 252H698M763 252H860V290H1200M415 105H505V170H415ZM535 105H625V170H535ZM655 105H725V170H655ZM755 170V105H780Q796 105 796 125V170Z'},
+  {name:'Platafolio',when:'September 2026 to now',
+   text:['A finance app that puts U.S. and Chilean bank accounts into one balance.',
+         'I built it full stack: OAuth sign-in, row-level security so each person only ever sees their own data, realtime sync between devices, and CI/CD to the cloud.'],
+   line:'M0 290H320L402 200L440 236L530 82L578 150L612 116L704 246L750 194L850 290H1200M494 144L514 162L532 138L550 164L578 150M822 96A46 46 0 1 1 822 95.900M790 80C782 68 760 70 760 83C760 98 792 92 792 108C792 122 766 124 759 111M776 62V130'},
+  {name:'Panelly',when:'July 2026',
+   text:['A clean-energy platform that turns a household\'s energy habits into a solar savings plan.',
+         'I built the backend, including the database design and the secure login.'],
+   line:'M0 290H430V184H394L560 58L726 184H690V290H1200M600 66L622 44L738 132L716 154ZM639 95L661 73M677 124L699 102M530 290V214H590V290M868 86A34 34 0 1 1 868 85.900M834 30V16M834 142V156M778 86H764M890 86H904M794 46L784 36M874 46L884 36M794 126L784 136M874 126L884 136'}
+];
+
+const $=i=>document.getElementById(i);
+$('links').innerHTML=links.filter(l=>l.url).map(l=>`<a href="${l.url}">${l.label}</a>`).join('');
+$('list').innerHTML=projects.map(p=>`<article>
+  <div class="chart"><svg class="line" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="ghost" d="${p.line}"/><path class="draw" pathLength="1" d="${p.line}"/></svg></div>
+  <div class="wrap job"><div><h3>${p.name}</h3><p class="when">${p.when}</p></div><div>${p.text.map(t=>`<p>${t}</p>`).join('')}</div></div>
+</article>`).join('');
+
+/* ---------- The heartbeat ---------- */
+const REST=66, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let bpm=REST, held=false, kick=0, phase=0, swell=0, wasHigh=false, breath=0;
+// One beat, as a sum of bumps: [position, width, height] for the P, Q, R, S and T waves.
+const waves=[[.16,.026,.13],[.262,.009,-.13],[.3,.012,1],[.338,.011,-.3],[.56,.046,.24]];
+const beat=p=>waves.reduce((y,[c,w,h])=>y+h*Math.exp(-(((p-c)/w)**2)/2),0);
+const trace=[];
+const step=dt=>{
+  const before=phase; phase+=bpm/60*dt;
+  if(before<.3&&phase>=.3)swell=1;
+  if(phase>=1)phase-=1;
+  trace.push(beat(phase)); if(trace.length>1600)trace.shift();
+};
+for(let i=0;i<1600;i++)step(1/120);
+
+const draw=(c,gap,width)=>{
+  const w=c.clientWidth,h=c.clientHeight; if(!w)return;
+  const r=Math.min(devicePixelRatio||1,2);
+  if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+  const g=c.getContext('2d'); g.setTransform(r,0,0,r,0,0); g.clearRect(0,0,w,h);
+  const color=getComputedStyle(document.documentElement);
+  c.style.color=bpm>115?'var(--hot)':'var(--trace)';
+  g.strokeStyle=g.fillStyle=getComputedStyle(c).color; g.lineWidth=width; g.lineJoin='round';
+  const end=w-width*4, y=v=>h*.74-v*h*.58;
+  g.beginPath();
+  for(let i=trace.length-1,x=end;i>=0&&x>-gap;i--,x-=gap)g.lineTo(x,y(trace[i]));
+  g.stroke();
+  g.beginPath(); g.arc(end,y(trace[trace.length-1]),width*1.7,0,7); g.fill();
+};
+
+const words=()=>{
+  if(bpm>115){wasHigh=true;breath=0}
+  if(bpm<78)wasHigh=false;
+  $('bpm').textContent=Math.round(bpm)+' bpm';
+  $('say').textContent=held?(bpm>115?'Okay, too much!':'Getting stressed'):wasHigh?(breath%10<5?'Breathe in':'Breathe out'):bpm>85?'A little elevated':'Calm';
+};
+let last=performance.now(), debt=0;
+const frame=now=>{
+  const dt=Math.min((now-last)/1000,.1); last=now;
+  kick*=Math.exp(-dt*1.5);
+  const goal=held?152:REST+kick;
+  bpm+=(goal-bpm)*(1-Math.exp(-dt*(goal>bpm?.9:.17)));
+  if(!held)breath+=dt;
+  if(!still){
+    for(debt+=dt;debt>1/120;debt-=1/120)step(1/120);
+    swell*=Math.exp(-dt*7);
+    // The name breathes wide when calm and tightens up when stressed.
+    const tense=Math.max(0,Math.min(1,(bpm-REST)/75));
+    $('name').style.setProperty('--w',(112-50*tense+swell*(10+14*tense)).toFixed(1));
+  }
+  words(); if(scrollY<innerHeight*1.5)draw($('live'),2.2,4); draw($('mini'),.9,2);
+  requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+
+const hold=on=>{held=on;$('hold').classList.toggle('on',on)};
+$('hold').addEventListener('pointerdown',()=>hold(true));
+$('hold').addEventListener('contextmenu',e=>e.preventDefault());
+$('hold').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hold(true)}});
+for(const e of ['pointerup','pointercancel','keyup','blur'])addEventListener(e,()=>hold(false));
+
+/* ---------- The line draws itself as you scroll, and scrolling raises the pulse ---------- */
+const drawn=[...document.querySelectorAll('.draw')];
+let lastY=scrollY;
+const onScroll=()=>{
+  kick=Math.min(45,kick+Math.abs(scrollY-lastY)*.03); lastY=scrollY;
+  if(!still)for(const p of drawn){
+    const b=p.ownerSVGElement.getBoundingClientRect();
+    p.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight-b.top)/(innerHeight*.75))).toFixed(3));
+  }
+};
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+
+$('dog').addEventListener('click',()=>{
+  const up=$('dog').classList.toggle('awake'); if(up)kick=45;
+  $('dog').setAttribute('aria-label',up?'Mason the bulldog, awake. Press to let him sleep.':'Mason the bulldog, asleep. Press to wake him.');
+});
+}
+</script>
+</body>
+</html>
