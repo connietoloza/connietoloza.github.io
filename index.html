@@ -133,7 +133,7 @@ h1 span{display:block}#home h1+p{margin-top:24px}
       <ul>
         <li>Syncs with Google Calendar and gives leave-by times between classes</li>
         <li>Recommends garages, and supports walking, driving, biking and step-free routes</li>
-        <li>Tested with 20 students</li>
+        <li>Tested with 20 students: they got to class about 5 minutes earlier, and 10 found better parking</li>
       </ul>
       <p class="tech">Next.js, React, TypeScript, Supabase, Google Maps</p>
       <div class="go"><a class="btn full" href="https://moway-seven.vercel.app/" target="_blank" rel="noopener">Open MoWay</a><a class="btn" href="https://devpost.com/software/moway" target="_blank" rel="noopener">Read the Devpost</a></div>
@@ -177,18 +177,26 @@ h1 span{display:block}#home h1+p{margin-top:24px}
 <style>
 #leading{background:var(--cherry);color:#fff}
 #leading h2{color:var(--cream)}
-.nums{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:24px 40px;margin:0}
-.nums dt{font:800 clamp(64px,8.4vw,112px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.03em;color:#dcb35f;white-space:nowrap}
+.nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px 40px;margin:0}
+.nums dt{font:800 clamp(52px,6vw,80px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.03em;color:#dcb35f;white-space:nowrap}
 .nums dt small{font-size:.45em;color:var(--cream)}
-.nums dd{margin:8px 0 0;font-weight:500;max-width:19em}
+.nums dd{margin:8px 0 0;font-weight:500;max-width:13em}
 .tutor{font:700 clamp(22px,2.6vw,32px)/1.25 "Playfair Display",Georgia,serif;margin-top:32px;max-width:none}
 .curtain{display:block;width:100%;height:104px;margin-top:36px;position:relative;z-index:2;background:var(--cream)}
-@media(max-width:760px){.nums{grid-template-columns:minmax(0,1fr)}}
+.pic{margin:0}.pic img{width:100%;border:5px solid var(--gold)}
+.pic figcaption{margin-top:10px;font-size:15px;font-weight:500}
+.wide{margin-top:clamp(36px,4vw,52px)}
+#roles{margin-top:clamp(32px,4vw,48px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#roles h3{margin:0;font:700 25px/1.2 "Playfair Display",Georgia,serif;color:var(--cream)}
+#roles h3+p{margin-top:6px}
+#roles .stack>*+*{margin-top:22px}
+@media(max-width:1000px){.nums{grid-template-columns:auto auto}}
+@media(max-width:760px){.nums{gap:24px 20px}.nums dt{font-size:44px}#roles{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="leading" data-bg="#a52334" data-ink="#fdf5ed">
   <div class="wrap stack">
     <h2>I also like running things</h2>
-    <p class="sum">VP of Internal Affairs at SHPE USF and President of SHPEtinas.</p>
+    <p class="sum">Most of my time outside class goes to SHPE, the Society of Hispanic Professional Engineers, at USF. It's a chapter of 300+ members.</p>
   </div>
   <div class="beat" data-n="1" data-at=".74"></div>
   <div class="wrap">
@@ -196,8 +204,18 @@ h1 span{display:block}#home h1+p{margin-top:24px}
       <div><dt>10</dt><dd>directors I lead</dd></div>
       <div><dt>+60%</dt><dd>attendance at our internal events</dd></div>
       <div><dt>10 <small>to</small> 40</dt><dd>SHPEtinas grew to 40 active members in two months</dd></div>
+      <div><dt>$2.5K+</dt><dd>raised through our fundraising events</dd></div>
     </dl>
-    <p class="tutor">English tutor on Preply, 1,100+ lessons. Fluent in English and Spanish.</p>
+    <figure class="pic wide"><img src="img/convention.webp" width="2000" height="685" loading="lazy" alt="About thirty SHPE USF members making the Go Bulls hand sign behind giant white letters that spell Familia"><figcaption>Our chapter at the SHPE National Convention in Indianapolis, October 2026</figcaption></figure>
+    <div class="two" id="roles">
+      <figure class="pic"><img src="img/board.webp" width="1400" height="846" loading="lazy" alt="Ten SHPE USF leaders in black suits in front of a fountain"><figcaption>With the SHPE USF team</figcaption></figure>
+      <div class="stack">
+        <div><h3>VP of Internal Affairs</h3><p>May 2026 to now. I lead the directors of MentorSHPE, SHPEtinas, logistics, external events and sports, and oversee all our internal operations.</p></div>
+        <div><h3>SHPEtinas President</h3><p>I relaunched our program for women in STEM, and event attendance more than doubled in a year.</p></div>
+        <div><h3>Technology Outreach Director</h3><p>August to December 2025. I led sponsor outreach for SHPE HackJam, an event with 200+ participants.</p></div>
+      </div>
+    </div>
+    <p class="tutor">I also tutor English on Preply: 1,200+ lessons and a 5.0 rating. Fluent in English and Spanish.</p>
   </div>
   <svg class="curtain" aria-hidden="true"><defs><pattern id="swag" width="260" height="104" patternUnits="userSpaceOnUse"><path d="M0 0H260V6C246 128 14 128 0 6Z" fill="#a52334"/><path d="M34 0C44 88 216 88 226 0M76 0C86 46 174 46 184 0" fill="none" stroke="#380f1f" stroke-width="4"/><path d="M0 0H18L22 58Q12 66 0 66ZM260 0H242L238 58Q248 66 260 66Z" fill="#ce3379"/></pattern></defs><rect width="100%" height="104" fill="url(#swag)"/></svg>
 </section>
