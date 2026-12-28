@@ -29,6 +29,7 @@ section{position:relative;padding-top:clamp(40px,5vw,64px)}
 .when{font-weight:600}
 .sum{font-size:20px;line-height:1.5}
 .stack>*+*{margin-top:14px}
+.role{font-weight:500}
 .tech{font-size:15px;font-weight:500}
 .go{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border:2px solid currentColor;border-radius:99px;font:600 16px Poppins,Arial,sans-serif;text-decoration:none;background:none;color:inherit;cursor:pointer}
@@ -36,7 +37,7 @@ section{position:relative;padding-top:clamp(40px,5vw,64px)}
 .btn:hover{text-decoration:underline}
 @media(max-width:760px){:root{--edge:9px}.two{grid-template-columns:minmax(0,1fr)}.beat{height:96px}body{font-size:16px}.sum{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-.big div,.nums dt,.tutor{font-variant-numeric:lining-nums!important}
+.big div,.nums dt{font-variant-numeric:lining-nums!important}
 </style>
 </head>
 <body>
@@ -69,7 +70,7 @@ h1 span{display:block}#home h1+p{margin-top:24px}
       <h1><span>Connie</span><span>Toloza</span></h1>
       <p class="sum">Computer science student at the University of South Florida, originally from Chile.</p>
       <p class="sum"><strong>Looking for a Summer 2027 software engineering internship, ideally in health tech.</strong></p>
-      <div class="go"><a class="btn full" href="#pulsito">See my projects</a><a class="btn" href="#contact">Say hi</a></div>
+      <div class="go"><a class="btn full" href="#pulsito">View projects</a><a class="btn" href="#contact">Contact</a></div>
     </div>
     <div class="arch">
       <img src="img/connie.webp" width="734" height="920" alt="Connie Toloza, smiling, in a black blazer and white shirt">
@@ -101,9 +102,9 @@ h1 span{display:block}#home h1+p{margin-top:24px}
       <p class="when">Fall 2026, SHPE USF Build Labs</p>
       <p class="prize">2nd place</p>
       <p class="sum">A smart fidget toy that notices when you're stressed and helps you calm down.</p>
-      <p>I was a software lead on a team of five.</p>
+      <p class="role">Software Lead, team of five</p>
       <ul>
-        <li>Wrote the C++ firmware that learns your resting heart rate and detects when stress rises</li>
+        <li>Developed the C++ firmware that learns your resting heart rate and detects when stress rises</li>
         <li>Built the weekly stress report website, with live data from Firebase</li>
         <li>Added an interactive 3D model of the device</li>
       </ul>
@@ -112,7 +113,7 @@ h1 span{display:block}#home h1+p{margin-top:24px}
     </div>
     <div class="stack">
       <div class="big" style="margin-inline:auto"><img src="img/heart.webp" width="834" height="774" alt=""><div><span id="bpm">66</span><small>bpm</small></div></div>
-      <div class="try"><button class="btn" id="hold" type="button">Hold to stress me out</button><span id="say">Calm</span><small>This is a simulation, not a real reading.</small></div>
+      <div class="try"><button class="btn" id="hold" type="button">Hold to simulate stress</button><span id="say">Calm</span><small>This is a simulation, not a real reading.</small></div>
     </div>
   </div>
   <div class="beat" data-live><canvas id="live" aria-hidden="true"></canvas></div>
@@ -129,11 +130,11 @@ h1 span{display:block}#home h1+p{margin-top:24px}
       <h2>MoWay</h2>
       <p class="when">September 2026, ShellHacks</p>
       <p class="sum">Plans a USF student's day around their class schedule: when to leave, where to park and which route to take.</p>
-      <p>I led the front end on a team of three, in a 36-hour hackathon.</p>
+      <p class="role">Front-End Lead, team of three, 36-hour hackathon</p>
       <ul>
         <li>Syncs with Google Calendar and gives leave-by times between classes</li>
         <li>Recommends garages, and supports walking, driving, biking and step-free routes</li>
-        <li>Tested with 20 students: they got to class about 5 minutes earlier, and 10 found better parking</li>
+        <li>Tested with 20 students, who arrived to class about 5 minutes earlier; 10 found better parking</li>
       </ul>
       <p class="tech">Next.js, React, TypeScript, Supabase, Google Maps</p>
       <div class="go"><a class="btn full" href="https://moway-seven.vercel.app/" target="_blank" rel="noopener">Open MoWay</a><a class="btn" href="https://devpost.com/software/moway" target="_blank" rel="noopener">Read the Devpost</a></div>
@@ -155,7 +156,8 @@ h1 span{display:block}#home h1+p{margin-top:24px}
   <div class="wrap two">
     <div class="stack">
       <h2>Platafolio</h2>
-      <p class="when">September 2026 to now</p>
+      <p class="when">September 2026 – Present</p>
+      <p class="role">Full-Stack Developer</p>
       <p>A full-stack finance app that puts U.S. and Chilean bank accounts into one balance, with OAuth sign-in, row-level security and realtime sync.</p>
       <div class="go"><a class="btn full" href="https://github.com/connietoloza/platafolio" target="_blank" rel="noopener">See the code</a></div>
     </div>
@@ -166,7 +168,8 @@ h1 span{display:block}#home h1+p{margin-top:24px}
     <div class="stack">
       <h2>Panelly</h2>
       <p class="when">July 2026, BloomKnights</p>
-      <p>A clean-energy platform that turns a household's energy habits into a solar savings plan. Four of us built it in under 12 hours. I did the back end, database and secure login.</p>
+      <p class="role">Back-End Developer, team of four</p>
+      <p>A clean-energy platform that turns a household's energy habits into a solar savings plan. Built in under 12 hours, including the Postgres database and secure Google sign-in that I developed.</p>
       <p class="tech">Next.js, TypeScript, Neon Postgres, Clerk, Gemini</p>
       <div class="go"><a class="btn full" href="https://panelly-nu.vercel.app/login" target="_blank" rel="noopener">Open Panelly</a><a class="btn" href="https://devpost.com/software/panelly" target="_blank" rel="noopener">Read the Devpost</a></div>
     </div>
@@ -177,51 +180,55 @@ h1 span{display:block}#home h1+p{margin-top:24px}
 <style>
 #leading{background:var(--cherry);color:#fff}
 #leading h2{color:var(--cream)}
-.nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px 40px;margin:0}
+#leading .beat{height:2px;margin-top:32px}
+#lead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px clamp(28px,5vw,72px);align-items:end}
+.nums{display:grid;grid-template-columns:.7fr 1fr 1.2fr 1.15fr;gap:24px clamp(20px,2.6vw,36px);margin:32px 0 0}
 .nums dt{font:800 clamp(52px,6vw,80px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.03em;color:#dcb35f;white-space:nowrap}
 .nums dt small{font-size:.45em;color:var(--cream)}
-.nums dd{margin:8px 0 0;font-weight:500;max-width:13em}
-.tutor{font:700 clamp(22px,2.6vw,32px)/1.25 "Playfair Display",Georgia,serif;margin-top:32px;max-width:none}
+.nums dd{margin:8px 0 0;font-weight:500;font-size:16px;line-height:1.45}
 .curtain{display:block;width:100%;height:104px;margin-top:36px;position:relative;z-index:2;background:var(--cream)}
 .pic{margin:0}.pic img{width:100%;border:5px solid var(--gold)}
 .pic figcaption{margin-top:10px;font-size:15px;font-weight:500}
 .wide{margin-top:clamp(36px,4vw,52px)}
 #roles{margin-top:clamp(32px,4vw,48px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 #roles h3{margin:0;font:700 25px/1.2 "Playfair Display",Georgia,serif;color:var(--cream)}
-#roles h3+p{margin-top:6px}
+#roles h3~p{margin-top:4px}.date{font-size:15px;font-weight:600;color:#f3d08c}
 #roles .stack>*+*{margin-top:22px}
-.small{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px clamp(28px,5vw,72px);margin-top:32px;font-size:15px;line-height:1.5}
+.small{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,40px);margin-top:36px;font-size:15px;line-height:1.5}
+.small h4{margin:0;font:600 16px/1.35 Poppins,Arial,sans-serif}
 @media(max-width:760px){.small{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1000px){.nums{grid-template-columns:auto auto}}
-@media(max-width:760px){.nums{gap:24px 20px}.nums dt{font-size:44px}#roles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#lead{grid-template-columns:minmax(0,1fr)}.nums{gap:24px 20px}.nums dt{font-size:44px}#roles{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="leading" data-bg="#a52334" data-ink="#fdf5ed">
-  <div class="wrap stack">
-    <h2>I also like running things</h2>
-    <p class="sum">Most of my time outside class goes to SHPE, the Society of Hispanic Professional Engineers, at USF. It's a chapter of 300+ members.</p>
+  <div class="wrap two" id="lead">
+    <h2>Leadership</h2>
+    <p class="sum">Society of Hispanic Professional Engineers (SHPE) at USF, a chapter of 300+ members.</p>
   </div>
-  <div class="beat" data-n="1" data-at=".74"></div>
   <div class="wrap">
     <dl class="nums">
-      <div><dt>10</dt><dd>directors I lead</dd></div>
-      <div><dt>+60%</dt><dd>attendance at our internal events</dd></div>
-      <div><dt>10 <small>to</small> 40</dt><dd>SHPEtinas grew to 40 active members in two months</dd></div>
-      <div><dt>$2.5K+</dt><dd>raised through our fundraising events</dd></div>
+      <div><dt>10</dt><dd>directors led across five programs</dd></div>
+      <div><dt>+60%</dt><dd>growth in internal event attendance</dd></div>
+      <div><dt>10 <small>to</small> 40</dt><dd>active SHPEtinas members in two months</dd></div>
+      <div><dt>$2.5K+</dt><dd>raised through fundraising events</dd></div>
     </dl>
+  </div>
+  <div class="beat" data-n="0"></div>
+  <div class="wrap">
     <figure class="pic wide"><img src="img/convention.webp" width="2000" height="685" loading="lazy" alt="About thirty SHPE USF members making the Go Bulls hand sign behind giant white letters that spell Familia"><figcaption>Our chapter at the SHPE National Convention in Indianapolis, October 2026</figcaption></figure>
     <div class="two" id="roles">
       <figure class="pic"><img src="img/board.webp" width="1400" height="846" loading="lazy" alt="Ten SHPE USF leaders in black suits in front of a fountain"><figcaption>With the SHPE USF e-board</figcaption></figure>
       <div class="stack">
-        <div><h3>VP of Internal Affairs</h3><p>May 2026 to now. I lead the directors of MentorSHPE, SHPEtinas, logistics, external events and sports, and oversee all our internal operations.</p></div>
-        <div><h3>SHPEtinas President</h3><p>I relaunched our program for women in STEM, and event attendance more than doubled in a year.</p></div>
-        <div><h3>Technology Outreach Director</h3><p>August to December 2025. I led sponsor outreach for SHPE HackJam, an event with 200+ participants.</p></div>
+        <div><h3>VP of Internal Affairs</h3><p class="date">May 2026 – Present</p><p>Lead the directors of MentorSHPE, SHPEtinas, Logistics, External Events and Sports, and oversee all internal operations.</p></div>
+        <div><h3>SHPEtinas President</h3><p class="date">May 2026 – Present</p><p>Relaunched the chapter's program for women in STEM and more than doubled event attendance year over year.</p></div>
+        <div><h3>Technology Outreach Director</h3><p class="date">August – December 2025</p><p>Led sponsor outreach for SHPE HackJam, a hackathon with 200+ participants.</p></div>
       </div>
     </div>
     <div class="small">
-      <p><strong>Event Coordinator, SHPE USF.</strong> January to May 2026. I planned and ran 5 member events, including the bonfire welcome social.</p>
-      <p><strong>Marketing Design, HackaBull 2026.</strong> January to May 2026. I designed marketing materials and Instagram posts.</p>
+      <div><h4>Marketing Design, HackaBull 2026</h4><p class="date">January – May 2026</p><p>Designed marketing materials and Instagram posts for HackaBull, USF's 24-hour hackathon.</p></div>
+      <div><h4>Event Coordinator, SHPE USF</h4><p class="date">January – May 2026</p><p>Planned and ran five member events, including the bonfire welcome social.</p></div>
+      <div><h4>English Tutor, Preply</h4><p class="date">April 2025 – Present</p><p>Taught 1,200+ one-on-one lessons to 135 students, with a 5.0 rating.</p></div>
     </div>
-    <p class="tutor">I also tutor English on Preply: 1,200+ lessons and a 5.0 rating. Fluent in English and Spanish.</p>
   </div>
   <svg class="curtain" aria-hidden="true"><defs><pattern id="swag" width="260" height="104" patternUnits="userSpaceOnUse"><path d="M0 0H260V6C246 128 14 128 0 6Z" fill="#a52334"/><path d="M34 0C44 88 216 88 226 0M76 0C86 46 174 46 184 0" fill="none" stroke="#380f1f" stroke-width="4"/><path d="M0 0H18L22 58Q12 66 0 66ZM260 0H242L238 58Q248 66 260 66Z" fill="#ce3379"/></pattern></defs><rect width="100%" height="104" fill="url(#swag)"/></svg>
 </section>
@@ -239,7 +246,7 @@ h1 span{display:block}#home h1+p{margin-top:24px}
 #about .name{padding-bottom:36px;font-weight:600}
 </style>
 <section id="about" data-bg="#fdf5ed" data-ink="#380f1f">
-  <div class="wrap"><h2>Off the clock</h2><p class="sum"><b>I love theatre.</b> I also read, swim, and play chess and Catan.</p></div>
+  <div class="wrap"><h2>Outside of work</h2><p class="sum"><b>I'm passionate about theatre.</b> I also enjoy reading, swimming, chess and Catan. Fluent in English and Spanish.</p></div>
   <button id="dog" type="button" aria-label="Mason, asleep. Press to wake him up."><img src="img/mason.webp" width="1742" height="866" alt=""><span id="zz">z z</span></button>
   <div class="beat" data-n="0"></div>
   <p class="name">Mason, my English bulldog</p>
@@ -248,7 +255,7 @@ h1 span{display:block}#home h1+p{margin-top:24px}
 <style>
 #contact{background:var(--wine);color:var(--cream);padding-bottom:48px}
 #contact .beat{height:190px}
-#contact h2{font-size:clamp(64px,9vw,116px)}
+#contact h2{font-size:clamp(46px,7vw,88px)}
 #contact .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 48px}
 #links{display:flex;flex-wrap:wrap;gap:4px 28px;font:700 clamp(21px,2.3vw,28px) "Playfair Display",Georgia,serif}
 #links a{text-decoration-color:var(--gold);padding-block:8px}
@@ -256,7 +263,7 @@ h1 span{display:block}#home h1+p{margin-top:24px}
 </style>
 <section id="contact" data-bg="#380f1f" data-ink="#fdf5ed">
   <div class="beat" data-n="1" data-end></div>
-  <div class="wrap"><h2>Say hi</h2><nav id="links" aria-label="Contact links"></nav></div>
+  <div class="wrap"><h2>Get in touch</h2><nav id="links" aria-label="Contact links"></nav></div>
 </section>
 <svg id="line" aria-hidden="true"></svg>
 </main>
@@ -347,7 +354,7 @@ const pulse=dt=>{
   if(held)breath=0;else breath+=dt;
   if(bpm>110)high=true; if(bpm<76)high=false;
   $('bpm').textContent=Math.round(bpm);
-  $('say').textContent=held?(bpm>110?'Okay, too much!':'Getting stressed'):high?(breath%10<5?'Breathe in':'Breathe out'):'Calm';
+  $('say').textContent=held?(bpm>110?'High stress':'Elevated'):high?(breath%10<5?'Breathe in':'Breathe out'):'Calm';
   if(!still)for(debt+=dt;debt>1/120;debt-=1/120)step(1/120);
 };
 const hold=on=>{held=on;$('hold').classList.toggle('on',on)};
