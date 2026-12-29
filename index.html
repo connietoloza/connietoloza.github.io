@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Connie Toloza</title>
-<meta name="description" content="Computer science student at the University of South Florida. Looking for a Summer 2027 software engineering internship.">
+<meta name="description" content="3rd-year computer science student at the University of South Florida. Looking for a Summer 2027 software engineering internship.">
 <meta property="og:title" content="Connie Toloza">
-<meta property="og:description" content="Computer science student at the University of South Florida. Looking for a Summer 2027 software engineering internship.">
+<meta property="og:description" content="3rd-year computer science student at the University of South Florida. Looking for a Summer 2027 software engineering internship.">
 <meta property="og:url" content="https://connietoloza.com/">
 <meta property="og:image" content="https://connietoloza.com/img/preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 29C4 19 2 14 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 4-2 9-14 19Z' fill='%23ce3379'/%3E%3C/svg%3E">
@@ -58,25 +58,19 @@ section{position:relative;padding-top:clamp(40px,5vw,64px)}
 #home .two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 h1{font-size:clamp(64px,10vw,132px);line-height:.94}
 h1 span{display:block}#home h1+p{margin-top:24px}
-.arch{position:relative;width:min(100%,330px);justify-self:center;padding:13px;border:5px solid var(--gold);border-radius:999px 999px 0 0}
-.arch>img{width:100%;border-radius:999px 999px 0 0}
-.arch .love{position:absolute;left:-54px;bottom:-26px;width:122px;aspect-ratio:1.08}
-.arch svg{position:absolute;right:-30px;top:4px;width:56px;fill:var(--gold)}
-@media(max-width:760px){#home .two{grid-template-columns:minmax(0,1fr)}.arch{width:250px;margin-top:8px}}
+.photo{width:min(100%,336px);justify-self:center;padding:12px;border:2px solid var(--gold)}
+.photo img{width:100%}
+@media(max-width:760px){#home .two{grid-template-columns:minmax(0,1fr)}.photo{width:264px;justify-self:start;margin-top:8px}}
 </style>
 <section id="home" data-bg="#f8d5e2" data-ink="#380f1f">
   <div class="wrap two">
     <div class="stack">
       <h1><span>Connie</span><span>Toloza</span></h1>
-      <p class="sum">Computer science student at the University of South Florida, originally from Chile.</p>
-      <p class="sum"><strong>Looking for a Summer 2027 software engineering internship, ideally in health tech.</strong></p>
+      <p class="sum">3rd-year computer science student at the University of South Florida, originally from Chile.</p>
+      <p class="sum"><strong>Looking for a Summer 2027 software engineering internship.</strong></p>
       <div class="go"><a class="btn full" href="#pulsito">View projects</a><a class="btn" href="#contact">Contact</a></div>
     </div>
-    <div class="arch">
-      <img src="img/connie.webp" width="734" height="920" alt="Connie Toloza, smiling, in a black blazer and white shirt">
-      <svg class="love" style="right:auto;top:auto;fill:none" viewBox="0 0 130 120" aria-hidden="true"><path d="M66 32C58 4 14 2 6 36C-2 68 34 88 82 116C104 92 130 62 124 32C118 2 78 4 66 32Z" fill="#ce3379"/><path d="M28 16C14 24 12 44 17 56" stroke="#fdf5ed" stroke-width="8" stroke-linecap="round"/><path d="M118 47l-5 12M110 66l-7 11M101 83l-7 9M91 97l-6 7" stroke="#380f1f" stroke-width="5" stroke-linecap="round"/></svg>
-      <svg viewBox="0 0 56 66" aria-hidden="true"><path d="M22 0Q24 20 44 22Q24 24 22 44Q20 24 0 22Q20 20 22 0ZM46 44Q47 54 56 55Q47 56 46 66Q45 56 36 55Q45 54 46 44Z"/></svg>
-    </div>
+    <div class="photo"><img src="img/headshot.webp" width="511" height="640" alt="Connie Toloza, smiling, in a black blazer and white shirt"></div>
   </div>
   <div class="beat" data-n="2"></div>
 </section>
@@ -112,7 +106,7 @@ h1 span{display:block}#home h1+p{margin-top:24px}
       <div class="go"><a class="btn full" href="https://pulsito-94800.web.app/" target="_blank" rel="noopener">See Pulsito live</a></div>
     </div>
     <div class="stack">
-      <div class="big" style="margin-inline:auto"><img src="img/heart.webp" width="834" height="774" alt=""><div><span id="bpm">66</span><small>bpm</small></div></div>
+      <div class="big" id="heart" style="margin-inline:auto"><img src="img/heart.webp" width="834" height="774" alt=""><div><span id="bpm">66</span><small>bpm</small></div></div>
       <div class="try"><button class="btn" id="hold" type="button">Hold to simulate stress</button><span id="say">Calm</span><small>This is a simulation, not a real reading.</small></div>
     </div>
   </div>
@@ -355,6 +349,9 @@ const pulse=dt=>{
   if(bpm>110)high=true; if(bpm<76)high=false;
   $('bpm').textContent=Math.round(bpm);
   $('say').textContent=held?(bpm>110?'High stress':'Elevated'):high?(breath%10<5?'Breathe in':'Breathe out'):'Calm';
+  // The heart beats with the line: a strong "lub", then a softer "dub".
+  const bump=(at,w)=>Math.exp(-(((phase-at)/w)**2)/2);
+  if(!still)$('heart').style.transform=`scale(${(1+.085*bump(.32,.05)+.04*bump(.54,.05)).toFixed(4)})`;
   if(!still)for(debt+=dt;debt>1/120;debt-=1/120)step(1/120);
 };
 const hold=on=>{held=on;$('hold').classList.toggle('on',on)};
