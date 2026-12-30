@@ -269,19 +269,11 @@ h1 span{display:block}#home h1+p{margin-top:24px}
 #dog span{position:absolute;left:11%;top:14%}
 #dog.up img{animation:wag .25s 4 alternate}
 @keyframes wag{to{transform:translateY(-5px)}}
-#about .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(16px,2vw,28px);margin-top:30px;margin-bottom:12px}
-#about .shots img{display:block;height:auto}
-@media(max-width:760px){#about .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}#about .shots .pic:first-child{grid-column:1/-1}}
 #about .beat{height:2px}
 #about .name{padding-bottom:36px;font-weight:600}
 </style>
 <section id="about" data-bg="#fdf5ed" data-ink="#380f1f">
   <div class="wrap"><h2>Outside of work</h2><p class="sum">I was born in Santiago, Chile, and lived there until I was 14. Then I moved to Arizona, and later to Florida.</p><p class="sum"><b>I'm passionate about theatre, and I love taking pictures.</b> I also enjoy reading, swimming and Catan. Fluent in English and Spanish.</p></div>
-  <div class="wrap shots">
-    <figure class="pic"><img src="img/theatre.webp" width="960" height="720" loading="lazy" alt="Three actors in costume in front of a black stage curtain, one drawing with a marker on a paper bag that covers another's head"><figcaption>In costume for a show</figcaption></figure>
-    <figure class="pic"><img src="img/camera.webp" width="960" height="720" loading="lazy" alt="Hands holding a camera with a portrait on its screen"><figcaption>Behind the scenes of a photo shoot</figcaption></figure>
-    <figure class="pic"><img src="img/liberty.webp" width="960" height="720" loading="lazy" alt="The Statue of Liberty against a clear blue sky"><figcaption>Statue of Liberty, one of my photos</figcaption></figure>
-  </div>
   <button id="dog" type="button" aria-label="Mason, asleep. Press to wake him up."><img src="img/mason.webp" width="1742" height="866" alt=""><span id="zz">z z</span></button>
   <div class="beat" data-n="0"></div>
   <p class="name">Mason, my English bulldog</p>
